@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlasul Fenomenelor Cosmice</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Space+Grotesk:wght@300;400;600&family=Rajdhani:wght@300;400;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#000006;
+    --panel:#0a0f1f;
+    --line:#1f2a44;
+    --neon:#7aa7ff;
+    --text:#d6ddff;
+    --gold:#ffd36e;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Space Grotesk',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+.stars{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:transparent;
+}
+
+.stars::before,
+.stars::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-repeat:repeat;
+}
+.stars::before{
+    background-image:
+    radial-gradient(2px 2px at 20px 30px,#ffffff,transparent),
+    radial-gradient(2px 2px at 80px 120px,#bcd4ff,transparent),
+    radial-gradient(2px 2px at 200px 300px,#ffffff,transparent),
+    radial-gradient(2px 2px at 400px 500px,#a0a0ff,transparent),
+    radial-gradient(2px 2px at 350px 200px,#ffffff,transparent);
+    background-size:450px 450px;
+    animation:drift 120s linear infinite;
+    opacity:0.9;
+    filter:drop-shadow(0 0 2px rgba(255,255,255,0.8));
+}
+.stars::after{
+    background-image:
+    radial-gradient(3px 3px at 150px 200px,#ffffff,transparent),
+    radial-gradient(3px 3px at 300px 100px,#ffd36e,transparent),
+    radial-gradient(3px 3px at 600px 400px,#7aa7ff,transparent),
+    radial-gradient(3px 3px at 500px 250px,#ffffff,transparent);
+    background-size:500px 500px;
+    animation:drift2 180s linear infinite, twinkle 2.5s ease-in-out infinite;
+    opacity:0.8;
+    filter:drop-shadow(0 0 6px rgba(255,255,255,0.6));
+}
+
+@keyframes drift{
+    from{transform:translateY(0);}
+    to{transform:translateY(-1000px);}
+}
+
+@keyframes drift2{
+    from{transform:translateY(0);}
+    to{transform:translateY(-1500px);}
+}
+
+@keyframes twinkle{
+    0%,100%{opacity:0.4;transform:scale(1);}
+    50%{opacity:1;transform:scale(1.2);}
+    
+}
+    
+
+/* NAV */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    padding:14px;
+    background:rgba(0,0,0,0.75);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    z-index:10;
+}
+
+nav a{
+    color:var(--neon);
+    text-decoration:none;
+    font-family:'Orbitron';
+    letter-spacing:2px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#fff;
+    text-shadow:0 0 15px var(--neon);
+}
+
+
+header{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    background:radial-gradient(circle at center, rgba(80,120,255,0.15), transparent 60%);
+    padding:20px;
+}
+
+
+header::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle, rgba(122,167,255,0.25), transparent 60%);
+    top:10%;
+    left:20%;
+    filter:blur(40px);
+    animation:float 8s ease-in-out infinite;
+}
+
+header::after{
+    content:'';
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:radial-gradient(circle, rgba(255,211,110,0.15), transparent 60%);
+    bottom:10%;
+    right:15%;
+    filter:blur(50px);
+    animation:float2 10s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-30px);}
+}
+
+@keyframes float2{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(40px);}
+}
+
+header h1{
+    font-family:'Playfair Display',serif;
+    font-size:4.5rem;
+    letter-spacing:4px;
+    background:linear-gradient(90deg,#7aa7ff,#ffffff,#ffd36e);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-transform:uppercase;
+    z-index:2;
+}
+
+header p{
+    margin-top:10px;
+    color:#cfd8ff;
+    font-style:italic;
+    z-index:2;
+    max-width:600px;
+}
+
+
+.cta{
+    margin-top:25px;
+    padding:12px 28px;
+    border:1px solid var(--neon);
+    color:var(--neon);
+    background:transparent;
+    font-family:'Orbitron';
+    cursor:pointer;
+    transition:0.3s;
+    z-index:2;
+}
+
+.cta:hover{
+    background:var(--neon);
+    color:#000;
+    box-shadow:0 0 25px var(--neon);
+
+}
+.panel,
+.img-block,
+.card{
+    position:relative;
+    border:1px solid rgba(122,167,255,0.45);
+    box-shadow:
+        0 0 12px rgba(122,167,255,0.22),
+        0 0 28px rgba(122,167,255,0.16),
+        0 0 55px rgba(122,167,255,0.10);
+    transition:0.35s ease;
+    overflow:hidden;
+}
+
+.planet{
+    position:absolute;
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #7aa7ff, #0a0f1f 70%);
+    box-shadow:0 0 40px rgba(122,167,255,0.6);
+    top:20%;
+    right:10%;
+    z-index:1;
+    animation:rotate 20s linear infinite;
+}
+.planet::after{
+    content:'';
+    position:absolute;
+    width:320px;
+    height:70px;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,0.3);
+    top:50%;
+    left:-35px;
+    transform:rotate(-20deg);
+}
+
+@keyframes rotate{
+    from{transform:rotate(0);}
+    to{transform:rotate(360deg);}
+}
+.comet{
+    position:fixed;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:white;
+
+    top:10%;
+    left:-200px;
+
+    box-shadow:
+        0 0 25px white,
+        0 0 80px #7aa7ff,
+        0 0 150px #7aa7ff,
+        0 0 220px #ffd36e;
+
+    animation:cometFly 5s linear infinite;
+    z-index:3;
+}
+.comet::after{
+    content:'';
+    position:absolute;
+    width:300px;
+    height:3px;
+    left:-300px;
+    top:4px;
+
+    background:linear-gradient(
+        to right,
+        transparent,
+        rgba(122,167,255,0.2),
+        rgba(122,167,255,0.7),
+        white
+    );
+
+    filter:blur(2px);
+}
+.comet::before{
+    content:'';
+    position:absolute;
+    width:50px;
+    height:50px;
+    top:-20px;
+    left:-20px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(122,167,255,0.5), transparent);
+    filter:blur(10px);
+}
+@keyframes cometFly{
+    0%{
+        transform:translateX(0) translateY(0) scale(0.7);
+        opacity:0;
+    }
+    10%{
+        opacity:1;
+    }
+    70%{
+        opacity:1;
+    }
+    100%{
+        transform:translateX(130vw) translateY(300px) scale(1.2);
+        opacity:0;
+    }
+}
+
+
+
+section{
+    padding:90px 8%;
+}
+
+h2{
+    font-family:'Orbitron';
+    font-size:2.4rem;
+    color:var(--neon);
+    margin-bottom:40px;
+    text-transform:uppercase;
+    letter-spacing:3px;
+}
+
+.subtitle{
+    font-family:'Playfair Display',serif;
+    font-size:1.1rem;
+    color:#ffd36e;
+    margin-bottom:25px;
+}
+
+.panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:20px;
+    border-radius:14px;
+    margin-bottom:20px;
+}
+
+.panel h3{
+    color:#ffffff;
+    font-family:'Orbitron';
+    margin-bottom:10px;
+}
+
+.panel p{
+    line-height:1.6;
+    color:#cfd8ff;
+}
+
+.img-block{
+    display:flex;
+    gap:20px;
+    align-items:center;
+    background:#0b1022;
+    border:1px solid #1f2a44;
+    border-radius:16px;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.img-block img{
+    width: 100%;
+    max-width: 320px;
+    height:auto;
+    object-fit:cover;
+}
+
+.img-block div{padding:15px;}
+
+.quote{
+    font-family:'Playfair Display',serif;
+    font-size:1.2rem;
+    color:#ffd36e;
+    border-left:3px solid #ffd36e;
+    padding-left:15px;
+    margin:20px 0;
+    font-style:italic;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#0a0f1f;
+    border:1px solid #1f2a44;
+    border-radius:14px;
+    overflow:hidden;
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card-content{padding:15px;}
+
+.card h3{
+    font-family:'Orbitron';
+    color:#7aa7ff;
+    margin-bottom:6px;
+}
+
+.card p{
+    font-size:0.95rem;
+    color:#cfd8ff;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    border-top:1px solid var(--line);
+    color:#666;
+}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="comet"></div>
+
+<nav>
+<a href="#guri">Găuri Negre</a>
+<a href="#supernove">Supernove</a>
+<a href="#neutroni">Stele Neutronice</a>
+<a href="#unde">Unde Gravitaționale</a>
+</nav>
+
+<header>
+<h1>Atlasul Fenomenelor Cosmice</h1>
+<p>Explorează cele mai extreme și misterioase structuri ale Universului – de la colapsul stelelor la ondulațiile spațiu-timpului</p>
+<button class="cta" onclick="document.getElementById('guri').scrollIntoView({behavior:'smooth'})">Începe explorarea</button>
+</header>
+<div class="planet"></div>
+
+<section id="guri">
+<h2>Găuri Negre</h2>
+<p class="subtitle">Regiunile unde spațiul și timpul se curbează extrem</p>
+
+<div class="img-block">
+<img src="GN.webp" alt="Gaură Neagră Reprezentare">
+<div>
+<h3>Ce este o gaură neagră?</h3>
+<p>O zonă a spațiului unde gravitația este atât de puternică încât nimic nu poate scăpa, nici măcar lumina.</p>
+</div>
+</div>
+
+<div class="quote">„În centrul unei găuri negre, realitatea se rupe de legile fizicii cunoscute.”</div>
+
+<div class="grid">
+<div class="panel">
+<h3>Orizontul evenimentelor</h3>
+<p>Granița invizibilă a punctului fără întoarcere.</p>
+</div>
+<div class="panel">
+<h3>Singularitate</h3>
+<p>Densitate infinită unde spațiu-timpul colapsează complet.</p>
+</div>
+<div class="panel">
+<h3>Discul de acreție</h3>
+<p>Materie supraîncălzită înainte de a fi absorbită.</p>
+</div>
+</div>
+</section>
+
+<section id="supernove">
+<h2>Supernove</h2>
+<p class="subtitle">Explozia finală a stelelor masive — evenimente care modelează structura Universului</p>
+
+<div class="img-block">
+<img src="SN.webp" alt="Supernovă Reprezentare">
+<div>
+<h3>Moartea unei stele</h3>
+<p>O supernovă apare atunci când o stea masivă își epuizează combustibilul nuclear și colapsează sub propria gravitație, declanșând o explozie colosală.</p>
+</div>
+</div>
+
+<div class="quote">„O singură supernovă poate lumina o galaxie întreagă pentru scurt timp.”</div>
+
+<div class="grid">
+<div class="panel">
+<h3>Tipuri de supernove</h3>
+<p><b>Tip Ia:</b> explozia unei pitice albe într-un sistem binar.<br><b>Tip II:</b> colapsul unei stele masive după epuizarea combustibilului.</p>
+</div>
+
+<div class="panel">
+<h3>Elemente cosmice</h3>
+<p>Supernovele sunt „forjele Universului”, unde se formează elemente grele precum aurul, platină și uraniul.</p>
+</div>
+
+<div class="panel">
+<h3>Unda de șoc</h3>
+<p>Explozia trimite materie cu viteze extreme, declanșând nașterea unor noi stele în norii cosmici din jur.</p>
+</div>
+</div>
+
+<div class="img-block">
+<img src="PC.webp" alt="Praf Cosmic Reprezentare">
+<div>
+<h3>Ciclul cosmic</h3>
+<p>Resturile unei supernove devin nebuloase bogate în gaze și praf, din care se formează noi generații de stele și planete.</p>
+</div>
+</div>
+</section>
+
+<section id="neutroni">
+<h2>Stele Neutronice</h2>
+<p class="subtitle">Obiecte cosmice ultra-dense — rămășițele colapsului stelar</p>
+
+<div class="img-block">
+<img src="STN.webp" alt="Stele Neutronice Reprezentare">
+<div>
+<h3>Nașterea unei stele neutronice</h3>
+<p>După o supernovă, nucleul stelei se prăbușește atât de puternic încât protonii și electronii se combină, formând o masă compactă de neutroni.</p>
+</div>
+</div>
+
+<div class="quote">„O linguriță de materie de stea neutronică ar cântări miliarde de tone.”</div>
+
+<div class="grid">
+<div class="panel">
+<h3>Densitate extremă</h3>
+<p>Stelele neutronice concentrează masa unui Soare într-un obiect de doar ~20 km diametru.</p>
+</div>
+
+<div class="panel">
+<h3>Pulsari</h3>
+<p>Multe stele neutronice se rotesc rapid și emit fascicule de radiații regulate, detectabile ca impulsuri precise.</p>
+</div>
+
+<div class="panel">
+<h3>Gravitație extremă</h3>
+<p>Gravitația la suprafață este de miliarde de ori mai puternică decât pe Pământ, deformând spațiu-timpul din jur.</p>
+</div>
+</div>
+
+<div class="img-block">
+<img src="PLC.webp" alt="Pulsari Cosmici Reprezentare">
+<div>
+<h3>Pulsari cosmici</h3>
+<p>Fasciculele de radiații se rotesc ca un far cosmic, permițând astronomilor să detecteze aceste obiecte cu precizie extremă.</p>
+</div>
+</div>
+</section>
+
+<section id="unde">
+<h2>Unde Gravitaționale</h2>
+<p class="subtitle">Ondulații ale spațiu-timpului produse de evenimente cosmice extreme</p>
+
+<div class="img-block">
+<img src="UG.webp" alt="Unde Gravitaționale Reprezentare">
+<div>
+<h3>Ce sunt undele gravitaționale?</h3>
+<p>Undele gravitaționale sunt deformări ale structurii spațiu-timpului, generate de evenimente violente precum coliziunea găurilor negre sau a stelelor neutronice.</p>
+</div>
+</div>
+
+<div class="quote">„Ele nu sunt lumină, nu sunt materie — sunt vibrații ale Universului însuși.”</div>
+
+<div class="grid">
+<div class="panel">
+<h3>Descoperirea</h3>
+<p>Au fost detectate pentru prima dată în 2015 de observatoarele LIGO, confirmând o predicție făcută de Albert Einstein în teoria relativității generale.</p>
+</div>
+
+<div class="panel">
+<h3>Cum sunt detectate</h3>
+<p>Interferometre uriașe măsoară variații incredibil de mici în distanță — mai mici decât diametrul unui proton — cauzate de trecerea undelor prin Pământ.</p>
+</div>
+
+<div class="panel">
+<h3>Importanță științifică</h3>
+<p>Aceste unde ne permit să „auzim” Universul, deschizând o nouă eră a astronomiei: astronomia gravitațională.</p>
+</div>
+</div>
+
+<div class="wave-diagram"></div>
+<h3>Semnal cosmic (model LIGO)</h3>
+<div class="wave-line"></div>
+<div class="wave-line"></div>
+<div class="wave-line"></div>
+<div class="wave-line"></div>
+<p>Aceste variații reprezintă „amprenta” unei coliziuni de găuri negre, captată ca un semnal care crește brusc și apoi se estompează.</p>
+<div class="wave-diagram"></div>
+<h3>Reprezentarea semnalului LIGO</h3>
+<svg viewBox="0 0 800 200" width="100%" height="200">
+<defs>
+<linearGradient id="g" x1="0" x2="1">
+<stop offset="0%" stop-color="#7aa7ff" />
+<stop offset="100%" stop-color="#ffd36e" />
+</linearGradient>
+</defs>
+
+<path d="M0 100 Q 50 40 100 100 T 200 100 T 300 100 T 400 100 T 500 100 T 600 100 T 700 100 T 800 100"
+      stroke="url(#g)" stroke-width="3" fill="none">
+    <animate attributeName="d"
+        dur="2s"
+        repeatCount="indefinite"
+        values="
+        M0 100 Q 50 40 100 100 T 200 100 T 300 100 T 400 100 T 500 100 T 600 100 T 700 100 T 800 100;
+        M0 100 Q 50 160 100 100 T 200 100 T 300 100 T 400 100 T 500 100 T 600 100 T 700 100 T 800 100;
+        M0 100 Q 50 40 100 100 T 200 100 T 300 100 T 400 100 T 500 100 T 600 100 T 700 100 T 800 100
+        " />
+</path>
+</svg>
+
+<div class="img-block">
+<img src="CC.webp">
+<div>
+<h3>Coliziuni cosmice</h3>
+<p>Când două găuri negre se unesc, ele eliberează o cantitate uriașă de energie sub formă de unde gravitaționale, detectabile la miliarde de ani lumină distanță.</p>
+</div>
+</div>
+</section>
+
+<footer>
+© 2026 Atlasul Fenomenelor Cosmice
+</footer>
+
+</body>
+</html>
